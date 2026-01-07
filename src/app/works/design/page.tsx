@@ -1,0 +1,163 @@
+"use client";
+
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { DM_Serif_Display } from "next/font/google";
+
+const serif = DM_Serif_Display({ subsets: ["latin"], weight: ["400"] });
+
+const projects = [
+  {
+    title: "Reduced Mark",
+    subtitle: "Logo · Reduction · Decision",
+    poetical:
+      "Design is subtraction.\nMeaning survives removal.\nWhat remains must stand alone.",
+    media: "/design/reduced-mark-01.mp4",
+    href: "/works/design/01-reduced-mark",
+  },
+  {
+    title: "Typographic Order",
+    subtitle: "Type · Hierarchy · Structure",
+    poetical:
+      "Type does not decorate.\nIt organizes attention.\nStructure becomes voice.",
+    media: "/design/typographic-order-01.mp4",
+    href: "/works/design/02-typographic-order",
+  },
+  {
+    title: "Visual System",
+    subtitle: "System · Consistency · Identity",
+    poetical:
+      "Identity is not variation.\nIt is repetition with intention.\nThe system carries meaning.",
+    media: "/design/visual-system-01.mp4",
+    href: "/works/design/03-visual-system",
+  },
+];
+
+export default function DesignPage() {
+  return (
+    <section
+      className={`relative min-h-screen w-full bg-[#0e0e0e] px-6 md:px-12 flex flex-col items-center ${serif.className}`}
+    >
+      {/* ---------- HEADER ---------- */}
+      <header className="fixed top-0 left-0 w-full z-50 bg-[#0e0e0e]/80 backdrop-blur-md py-6 px-6 md:px-12 flex justify-start">
+        <Link href="/">
+          <motion.h2
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="text-white text-sm md:text-base uppercase tracking-widest cursor-pointer hover:text-green-400"
+          >
+            &larr; Home
+          </motion.h2>
+        </Link>
+      </header>
+
+      {/* ---------- MAIN CONTENT ---------- */}
+      <div className="flex-1 w-full pt-32 pb-32 md:pt-40 md:pb-40 flex flex-col items-center">
+        {/* ---------- INTRO ---------- */}
+        <div className="max-w-4xl text-center mb-32">
+          <motion.h1
+            initial={{ opacity: 0, filter: "blur(12px)", y: 20 }}
+            animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="text-4xl sm:text-5xl md:text-6xl text-white font-bold tracking-tight"
+          >
+            Design
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, filter: "blur(12px)", y: 20 }}
+            animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+            transition={{ duration: 1.2, delay: 0.2, ease: "easeOut" }}
+            className="mt-6 text-sm uppercase tracking-[0.35em] text-neutral-400 leading-relaxed"
+          >
+            Form through decision.
+            <br />
+            Reduction before expression.
+            <br />
+            Structure over decoration.
+          </motion.p>
+        </div>
+
+        {/* ---------- PROJECTS ---------- */}
+        <div className="w-full max-w-5xl flex flex-col gap-32 items-center">
+          {projects.map((p, i) => (
+            <Link
+              key={p.title}
+              href={p.href}
+              className="w-full flex flex-col items-center"
+            >
+              <motion.div
+                initial={{ opacity: 0, filter: "blur(12px)", y: 40 }}
+                animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+                transition={{
+                  duration: 0.9,
+                  delay: 0.2 + i * 0.2,
+                  ease: "easeOut",
+                }}
+                whileHover={{
+                  scale: 1.03,
+                  transition: {
+                    duration: 0.4,
+                    ease: "linear",
+                  },
+                }}
+                className="w-full md:w-[720px] cursor-pointer"
+              >
+                {/* Media */}
+                <div className="relative w-full h-[380px] overflow-hidden rounded-2xl border border-white/10">
+                  <video
+                    src={p.media}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover"
+                  />
+
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-black/5 to-black/30" />
+                  <div className="pointer-events-none absolute inset-0 opacity-[0.04] bg-[url('/noise.png')]" />
+                </div>
+
+                {/* Text BELOW media */}
+                <div className="mt-4 pl-2 text-center">
+                  <h3 className="text-2xl md:text-3xl text-white tracking-tight">
+                    {p.title}
+                  </h3>
+                  <p className="mt-1 text-xs uppercase tracking-[0.35em] text-neutral-400">
+                    {p.subtitle}
+                  </p>
+                  <p className="mt-2 text-sm text-neutral-400 leading-snug whitespace-pre-line">
+                    {p.poetical}
+                  </p>
+                </div>
+              </motion.div>
+            </Link>
+          ))}
+        </div>
+
+        {/* ---------- OUTRO ---------- */}
+        <p className="mt-40 text-xs uppercase tracking-[0.4em] text-neutral-500 text-center">
+          Design is decision
+          <br />
+          made visible
+        </p>
+      </div>
+
+      {/* ---------- FOOTER ---------- */}
+      <footer className="fixed bottom-0 left-0 w-full z-50 bg-[#0e0e0e]/80 backdrop-blur-md py-6 px-6 md:px-12 flex justify-center gap-12">
+        <Link href="/works/commercial">
+          <motion.span className="text-white uppercase tracking-widest text-sm cursor-pointer hover:text-pink-500">
+            Commercial
+          </motion.span>
+        </Link>
+        <Link href="/works/experimental">
+          <motion.span className="text-white uppercase tracking-widest text-sm cursor-pointer hover:text-blue-400">
+            Experimental
+          </motion.span>
+        </Link>
+      </footer>
+    </section>
+  );
+}
